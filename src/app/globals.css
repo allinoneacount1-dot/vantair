@@ -1,26 +1,170 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* === VANTAIR Solar Obsidian Palette === */
+  --color-obsidian: #050505;
+  --color-charcoal: #12100D;
+  --color-amber: #FFB000;
+  --color-amber-dim: #CC8C00;
+  --color-amber-glow: rgba(255, 176, 0, 0.18);
+  --color-copper: #C87533;
+  --color-mint: #7CFFD4;
+  --color-mint-dim: #5BC9A8;
+  --color-mint-glow: rgba(124, 255, 212, 0.28);
+  --color-rose: #FF4D8D;
+  --color-rose-dim: #CC3A70;
+  --color-rose-glow: rgba(255, 77, 141, 0.28);
+  --color-ivory: #F8F1E3;
+  --color-smoked: #9D927F;
+  --color-ember: #FF5A3D;
+
+  /* === Typography === */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #050505;
+    color: #F8F1E3;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(255, 176, 0, 0.3);
+    color: #F8F1E3;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility container-v {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@utility section-pad {
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+}
+
+@utility glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@utility glass-panel-hover {
+  transition: border-color 0.3s ease, background 0.3s ease;
+  &:hover {
+    border-color: rgba(255, 176, 0, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+@utility text-gradient-amber {
+  background: linear-gradient(135deg, #FFB000 0%, #C87533 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility text-gradient-mint {
+  background: linear-gradient(135deg, #7CFFD4 0%, #5BC9A8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility solar-glow {
+  box-shadow:
+    0 0 40px rgba(255, 176, 0, 0.18),
+    0 0 120px rgba(255, 176, 0, 0.08);
+}
+
+@utility mint-glow {
+  box-shadow:
+    0 0 24px rgba(124, 255, 212, 0.28),
+    0 0 80px rgba(124, 255, 212, 0.08);
+}
+
+@utility rose-glow {
+  box-shadow:
+    0 0 28px rgba(255, 77, 141, 0.28),
+    0 0 90px rgba(255, 77, 141, 0.10);
+}
+
+/* Atmospheric noise texture */
+/* Noise overlay — applied directly in components */
+
+/* === Keyframe Animations === */
+@keyframes fadeScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes apertureSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.5; }
+  75%, 100% { transform: scale(1.5); opacity: 0; }
 }
