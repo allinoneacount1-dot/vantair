@@ -62,7 +62,7 @@ export default function EcosystemPage() {
             </h1>
             <p className="text-lg text-smoked leading-relaxed">
               VANTAIR serves operators across the digital value ecosystem.
-              From individual holders to DAO treauries.
+              From individual holders to DAO treasuries.
             </p>
           </div>
 

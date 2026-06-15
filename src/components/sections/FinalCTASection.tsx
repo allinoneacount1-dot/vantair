@@ -42,7 +42,7 @@ export default function FinalCTASection() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/#">
+            <Link href="/request-access">
               <Button size="lg" className="solar-glow">
                 Launch Interface
               </Button>

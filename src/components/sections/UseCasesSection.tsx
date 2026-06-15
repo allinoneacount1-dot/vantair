@@ -1,43 +1,51 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ComponentType } from 'react';
 import GlassCard from '../ui/GlassCard';
+import { UserIcon, DAOIcon, TreasuryIcon, ChartIcon, GearIcon, WrenchIcon } from '../ui/Icons';
 
-const segments = [
+type Segment = {
+  id: string;
+  title: string;
+  icon: ComponentType<{ size?: number; className?: string }>;
+  content: string;
+};
+
+const segments: Segment[] = [
   {
     id: 'individual',
     title: 'Individual Holders',
-    icon: '👤',
+    icon: UserIcon,
     content: 'Understand exposure, wallet behavior, and risk shifts. Know when your portfolio concentration drifts outside your comfort zone.',
   },
   {
     id: 'dao',
     title: 'DAO Operators',
-    icon: '🏛️',
+    icon: DAOIcon,
     content: 'Read governance activity and treasury movement. Detect unusual voting patterns before proposals pass.',
   },
   {
     id: 'treasury',
     title: 'Treasury Managers',
-    icon: '🏦',
+    icon: TreasuryIcon,
     content: 'Monitor concentration, volatility, and protocol exposure. Structure diversified positions with real-time context.',
   },
   {
     id: 'analysts',
     title: 'Analysts',
-    icon: '📊',
+    icon: ChartIcon,
     content: 'Turn on-chain movement into structured research. Build reports powered by AI-detected patterns.',
   },
   {
     id: 'protocol',
     title: 'Protocol Teams',
-    icon: '⚙️',
+    icon: GearIcon,
     content: 'Understand user behavior, liquidity, and ecosystem health. See what your users are doing before they tell you.',
   },
   {
     id: 'builders',
     title: 'Builders',
-    icon: '🛠️',
+    icon: WrenchIcon,
     content: 'Use intelligence APIs to build context-aware Web3 products. Integrate VANTAIR signals directly into your dApp.',
   },
 ];
@@ -85,7 +93,9 @@ export default function UseCasesSection() {
         {/* Content */}
         <div className="glass-panel rounded-2xl p-8 md:p-12 border border-white/5">
           <div className="flex items-center gap-4 mb-6">
-            <span className="text-3xl">{current.icon}</span>
+            <span className="text-amber">
+              <current.icon size={32} />
+            </span>
             <h3 className="font-display text-2xl font-bold text-ivory">
               {current.title}
             </h3>

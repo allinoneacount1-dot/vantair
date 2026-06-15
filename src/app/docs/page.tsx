@@ -1,51 +1,52 @@
 export const dynamic = 'force-static';
 
 import PageLayout from '@/components/PageLayout';
+import { SearchIcon } from '@/components/ui/Icons';
 
 const docSections = [
   {
     title: 'Getting Started',
     items: [
-      { label: 'What is VANTAIR?', href: '#' },
-      { label: 'Connect Your Wallet', href: '#' },
-      { label: 'Your First Query', href: '#' },
-      { label: 'Understanding Risk Scores', href: '#' },
+      { label: 'What is VANTAIR?', href: '/docs#what-is-vantair' },
+      { label: 'Connect Your Wallet', href: '/docs#connect-wallet' },
+      { label: 'Your First Query', href: '/docs#first-query' },
+      { label: 'Understanding Risk Scores', href: '/docs#risk-scores' },
     ],
   },
   {
     title: 'Core Concepts',
     items: [
-      { label: 'Signal Engine', href: '#' },
-      { label: 'Risk Memory', href: '#' },
-      { label: 'Context Graph', href: '#' },
-      { label: 'Autonomous Briefing', href: '#' },
+      { label: 'Signal Engine', href: '/docs#signal-engine' },
+      { label: 'Risk Memory', href: '/docs#risk-memory' },
+      { label: 'Context Graph', href: '/docs#context-graph' },
+      { label: 'Autonomous Briefing', href: '/docs#autonomous-briefing' },
     ],
   },
   {
     title: 'API Reference',
     items: [
-      { label: 'Authentication', href: '#' },
-      { label: 'Query Endpoint', href: '#' },
-      { label: 'Risk Scoring API', href: '#' },
-      { label: 'Webhook Events', href: '#' },
+      { label: 'Authentication', href: '/docs#auth' },
+      { label: 'Query Endpoint', href: '/docs#query' },
+      { label: 'Risk Scoring API', href: '/docs#risk-api' },
+      { label: 'Webhook Events', href: '/docs#webhooks' },
     ],
   },
   {
     title: 'Integration Guide',
     items: [
-      { label: 'SDK Installation', href: '#' },
-      { label: 'React Integration', href: '#' },
-      { label: 'Python SDK', href: '#' },
-      { label: 'Webhook Setup', href: '#' },
+      { label: 'SDK Installation', href: '/docs#sdk-install' },
+      { label: 'React Integration', href: '/docs#react' },
+      { label: 'Python SDK', href: '/docs#python' },
+      { label: 'Webhook Setup', href: '/docs#webhook-setup' },
     ],
   },
   {
     title: 'FAQ',
     items: [
-      { label: 'How does VANTAIR read on-chain data?', href: '#' },
-      { label: 'What chains are supported?', href: '#' },
-      { label: 'Is my wallet data private?', href: '#' },
-      { label: 'How accurate are risk scores?', href: '#' },
+      { label: 'How does VANTAIR read on-chain data?', href: '/docs#faq-data' },
+      { label: 'What chains are supported?', href: '/docs#faq-chains' },
+      { label: 'Is my wallet data private?', href: '/docs#faq-privacy' },
+      { label: 'How accurate are risk scores?', href: '/docs#faq-accuracy' },
     ],
   },
 ];
@@ -72,7 +73,7 @@ export default function DocsPage() {
           {/* Search bar */}
           <div className="mb-16">
             <div className="glass-panel rounded-xl px-5 py-4 flex items-center gap-3 border border-white/5">
-              <span className="text-smoked text-sm">🔍</span>
+              <SearchIcon size={18} className="text-smoked" />
               <input
                 type="text"
                 placeholder="Search documentation…"

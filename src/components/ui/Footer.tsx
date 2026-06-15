@@ -15,16 +15,16 @@ const footerNav = [
     title: 'Company',
     links: [
       { label: 'About', href: '/about' },
-      { label: 'Community', href: '/#community' },
-      { label: 'Request Access', href: '/#community' },
+      { label: 'Community', href: '/community' },
+      { label: 'Request Access', href: '/request-access' },
     ],
   },
   {
     title: 'Resources',
     links: [
       { label: 'Documentation', href: '/docs' },
-      { label: 'API Reference', href: '/docs' },
-      { label: 'Status', href: '/docs' },
+      { label: 'API Reference', href: '/api-reference' },
+      { label: 'Status', href: '/status' },
     ],
   },
 ];
@@ -44,10 +44,9 @@ export default function Footer() {
               The intelligence beneath digital value.
             </p>
             <div className="flex gap-4">
-              {/* Social icons as text links for now */}
-              <a href="#" className="text-xs text-smoked hover:text-amber transition-colors">Twitter</a>
-              <a href="#" className="text-xs text-smoked hover:text-amber transition-colors">GitHub</a>
-              <a href="#" className="text-xs text-smoked hover:text-amber transition-colors">Discord</a>
+              <a href="https://x.com/vantair" target="_blank" rel="noopener noreferrer" className="text-xs text-smoked hover:text-amber transition-colors">Twitter</a>
+              <a href="https://github.com/vantair" target="_blank" rel="noopener noreferrer" className="text-xs text-smoked hover:text-amber transition-colors">GitHub</a>
+              <a href="https://discord.gg/vantair" target="_blank" rel="noopener noreferrer" className="text-xs text-smoked hover:text-amber transition-colors">Discord</a>
             </div>
           </div>
 
@@ -79,10 +78,10 @@ export default function Footer() {
             © {new Date().getFullYear()} VANTAIR. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-xs text-smoked/50 hover:text-smoked transition-colors">
+            <a href="/privacy" className="text-xs text-smoked/50 hover:text-smoked transition-colors">
               Privacy
             </a>
-            <a href="#" className="text-xs text-smoked/50 hover:text-smoked transition-colors">
+            <a href="/terms" className="text-xs text-smoked/50 hover:text-smoked transition-colors">
               Terms
             </a>
           </div>

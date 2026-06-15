@@ -9,6 +9,7 @@ const navLinks = [
   { href: '/ai-engine', label: 'AI Engine' },
   { href: '/ecosystem', label: 'Ecosystem' },
   { href: '/docs', label: 'Docs' },
+  { href: '/community', label: 'Community' },
 ];
 
 export default function Navigation() {
@@ -62,7 +63,7 @@ export default function Navigation() {
               </Link>
             ))}
             <Link
-              href="/#community"
+              href="/request-access"
               className="ml-4 px-5 py-2 text-sm font-semibold bg-amber text-obsidian rounded-lg hover:brightness-110 transition-all"
             >
               Request Access
@@ -95,7 +96,7 @@ export default function Navigation() {
             </Link>
           ))}
           <Link
-            href="/#community"
+            href="/request-access"
             onClick={() => setMobileOpen(false)}
             className="mt-4 px-8 py-3 text-lg font-semibold bg-amber text-obsidian rounded-xl hover:brightness-110 transition-all"
           >
